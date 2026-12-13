@@ -1,6 +1,6 @@
-# VLC for Android
+# VideoThing for Android
 
-This is the official **Android** port of [VLC](https://videolan.org/vlc/).
+This is not the official **Android** port of [VLC](https://videolan.org/vlc/).
 
 VLC on Android plays all the same files as the classical version of VLC, and features a media database
 for Audio and Video files and stream.
