@@ -105,7 +105,8 @@ class RemoteAccessShareActivity : BaseActivity() {
                 copyImageView.isFocusable = true
                 copyImageView.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.ic_copy))
                 copyImageView.setOnClickListener {
-                    copy("VLC for Android Remote Access link", link)
+                    // VideoThing rename, was: copy("VLC for Android Remote Access link", link)
+                    copy("VideoThing Remote Access link", link)
                     Snackbar.make(window.decorView.findViewById(android.R.id.content), R.string.url_copied_to_clipboard, Snackbar.LENGTH_LONG).show()
                 }
                 val outValue = TypedValue()

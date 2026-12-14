@@ -76,3 +76,27 @@ while the rest stays on the back burner.
 - Watch for on the first build: in the light theme, green text and icons on white will be faint
   (the old orange was too, a bit less). Any Kotlin code that paints white on the primary color at
   runtime was not found by search and would show up only on the phone.
+
+**5:24 PM. App renamed from VLC to VideoThing (not yet seen on a device).** George: "the name VLC
+player has to be replaced with VideoThing." Done as an exception to the back burner.
+- app_name is now VideoThing (launcher name, every language). app_name_full and "VLC media
+  player" became plain VideoThing.
+- Every English string where the app talks about itself now says VideoThing (59 strings in
+  application/resources/src/main/res/values/strings.xml). Old lines kept as comments.
+- The same strings in the other languages had the word swapped (71 language files). Where a
+  translation said "VLC for Android" in its own language it now reads "VideoThing for Android"
+  in that language (for example "VideoThing für Android"); left that way on purpose.
+- Kept as VLC on purpose: the About credit (about_vlc_text, vlc_authors), libVLC option names,
+  text about sharing data or crash logs with VLC's developers, the VLC 4 nightly notes, and the
+  donation strings.
+- Also changed: the "Play with VLC" share-menu label in application/vlc-android/AndroidManifest.xml,
+  and two clipboard labels (AudioPlayer.kt, RemoteAccessShareActivity.kt).
+- Not changed: internal names (theme styles named Theme.VLC, class names, the package
+  org.videolan.vlc, log tags) and the "VLC/" folder that subtitle downloads save into, since
+  renaming those changes behavior or breaks code.
+
+**5:24 PM. Idea, not decided: something weird and useless.** George asked for a feature like old
+TV static. Options discussed: static between videos like a channel change, static that flickers
+over the picture now and then, and an old tube TV shut-off when a video closes. It would be a
+layer in the player's overlay stack (application/vlc-android/res/layout/player.xml), not a change
+to the video engine.

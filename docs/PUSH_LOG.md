@@ -12,4 +12,5 @@ Dated record of every push to this repository. Times are Mountain Time (El Paso)
 | 2026-12-13 | 5:12 PM MST | master | `5bdaf2026` | Push log updated. No build started. |
 | 2026-12-13 | 5:12 PM MST | master | `75416a0cf` | Project put on the back burner; journal and handoff updated. No build started. |
 | 2026-12-13 | 5:15 PM MST | master | `fb9822cba` | Dev journal: item 1 contrast plan approved. No build started. |
-| 2026-12-13 | 5:19 PM MST | master | (this commit) | Item 1: VLC orange changed to neon green #B0F800, dark text and icons on green. No build started. |
+| 2026-12-13 | 5:19 PM MST | master | `ceae2db24` | Item 1: VLC orange changed to neon green #B0F800, dark text and icons on green. No build started. |
+| 2026-12-13 | 5:24 PM MST | master | (this commit) | App renamed from VLC to VideoThing in its text (English plus 71 languages), share menu and copy labels. No build started. |

@@ -305,7 +305,7 @@
     <string name="hold_to_stop">停止を保持</string>
 
     <!-- About -->
-    <string name="app_name_full">VLC for Android™</string>
+    <string name="app_name_full">VideoThing</string>
     <string name="revision">リビジョン</string>
     <string name="about">VLCについて</string>
     <string name="about_vlc_text">VLC for Android™ はポピュラーなオープンソースのメディアプレイヤーであるVLCメディアプレイヤーの移植版です。Android™ 版は多くのファイルとネットワークストリームを読み込むことが可能です。</string>
@@ -567,7 +567,7 @@
     <string name="clear_media_db">メディアデータベースをクリア</string>
     <string name="clear_media_database_summary">データベースをクリアして最初からやり直す</string>
     <string name="clear_app_data">アプリケーションデータをクリア</string>
-    <string name="clear_app_data_summary">VLC for Androidのデータをクリア</string>
+    <string name="clear_app_data_summary">VideoThingのデータをクリア</string>
     <string name="clear_history">履歴をクリア</string>
     <string name="clear_history_message">履歴、現在のプレイリストと進行状況を失います。</string>
     <string name="set_locale">ロケールの設定</string>
@@ -659,7 +659,7 @@
     <string name="medialibrary_directories">メディアライブラリフォルダー</string>
 
     <!--What's new-->
-    <string name="whats_new_title">VLC for Android %s の更新情報</string>
+    <string name="whats_new_title">VideoThing %s の更新情報</string>
     <string name="whats_new_37_equalizer_text">イコライザーを一から見直しました。より使いやすくなり、デフォルトのプリセットを無効化できるようになり、バックアップ、復元、共有も可能になりました。</string>
     <string name="whats_new_37_import_export">設定のバックアップと復元機能を改善しました。イコライザープリセットを含む、より多くの設定をバックアップできるようになりました。</string>
     <string name="whats_new_37_android_auto">ストア側の新たな制約により、Android Autoの設定はすべてモバイルアプリに移行しました。モバイルアプリは、あなたのカーエクスペリエンスを変えるための新たな場所となります。</string>
@@ -897,7 +897,7 @@
     <string name="popup_force_legacy_title">カスタムピクチャーインピクチャーポップアップを使用</string>
     <string name="popup_force_legacy_summary">サイズ変更可能なカスタムピクチャーインピクチャーポップアップを使用</string>
     <string name="restore_background_video_title">バックグラウンドからビデオを復元</string>
-    <string name="restore_background_video_summary">VLC for Androidを起動した時、バックグランドからビデオを復元する</string>
+    <string name="restore_background_video_summary">VideoThingを起動した時、バックグランドからビデオを復元する</string>
     <string name="device_default">デバイスのデフォルト</string>
     <string name="track_number">%d トラック</string>
     <string name="jump_to">ジャンプ先</string>
@@ -975,8 +975,8 @@
     <string name="recently_played">最近再生されたもの</string>
     <string name="recently_added">最近追加されたもの</string>
     <string name="playback_multiple_errors">複数のメディアは再生できません</string>
-    <string name="clear_media_db_message">作成したプレイリスト、ブックマーク、進捗が失われますが、VLC for Androidの設定は保存されます</string>
-    <string name="clear_app_data_message">作成したプレイリスト、ブックマーク、進捗、VLC for Androidの設定が失われます</string>
+    <string name="clear_media_db_message">作成したプレイリスト、ブックマーク、進捗が失われますが、VideoThingの設定は保存されます</string>
+    <string name="clear_app_data_message">作成したプレイリスト、ブックマーク、進捗、VideoThingの設定が失われます</string>
     <string name="clear">クリア</string>
     <string name="abrepeat_add_first_marker">開始点を設定</string>
     <string name="abrepeat_add_second_marker">終了点を設定</string>

@@ -49,7 +49,7 @@
     <string name="play_as_video">동영상으로 재생</string>
     <string name="return_to_video">동영상을 복원하려면 표지를 길게 누르기</string>
     <string name="video_app_switch_title">백그라운드/PIP 모드</string>
-    <string name="video_app_switch_summary">동영상 재생에서 다른 앱으로 전환할 때 VLC 동작 선택</string>
+    <string name="video_app_switch_summary">동영상 재생에서 다른 앱으로 전환할 때 VideoThing 동작 선택</string>
     <string name="play_pip_title">PIP 모드에서 동영상 재생하기</string>
     <string name="play_as_audio_background">백그라운드에서 동영상 재생하기</string>
     <string name="append">재생 큐에 추가</string>
@@ -75,7 +75,7 @@
     <string name="equalizer_leave_warning">저장하지 않은 변경 사항이 있습니다. 나가시겠습니까?</string>
     <string name="invalid_equalizer_file">유효하지 않은 이퀄라이저 파일입니다</string>
     <string name="confirm_delete_eq">이 이퀄라이저 프로필을 삭제하시겠습니까?</string>
-    <string name="confirm_delete_vlc_eq">VLC 기본 이퀄라이저 프로필은 삭제할 수 없습니다</string>
+    <string name="confirm_delete_vlc_eq">VideoThing 기본 이퀄라이저 프로필은 삭제할 수 없습니다</string>
     <string name="confirm_replace_playlist">현재 재생 목록을 바꾸시겠습니까?</string>
     <string name="invalid_settings_file">유효하지 않은 설정 파일입니다</string>
     <string name="confirm_delete_message">이것은 영구적이며 실행 취소할 수 없습니다.</string>
@@ -303,7 +303,7 @@
     <string name="hold_to_stop">멈추려면 길게 누르기</string>
 
     <!-- About -->
-    <string name="app_name_full">Android용 VLC</string>
+    <string name="app_name_full">Android용 VideoThing</string>
     <string name="revision">리비전</string>
     <string name="about">정보</string>
     <string name="about_vlc_text">Android™용 VLC는 인기 있는 오픈 소스 미디어 재생기인 VLC 미디어 재생기의 이식된 버전입니다. Android™ 버전은 모든 파일과 네트워크 스트림을 읽을 수 있습니다.</string>
@@ -488,7 +488,7 @@
     <string name="replaygain_album">앨범</string>
     <string name="aout">오디오 출력</string>
     <string name="aout_summary">VLC가 오디오 출력을 위해 사용하는 방식을 변경합니다</string>
-    <string name="audio_ducking_title">알림시 VLC 음량 낮추기</string>
+    <string name="audio_ducking_title">알림시 VideoThing 음량 낮추기</string>
     <string name="audio_ducking_summary">오디오 알림, 네비게이션 안내 또는 어시스턴트 음성출력시 듣는데 도움이 됩니다</string>
     <string name="casting_category">캐스팅</string>
     <string name="remote_access">원격 접근</string>
@@ -565,7 +565,7 @@
     <string name="clear_media_db">미디어 데이터베이스 비우기</string>
     <string name="clear_media_database_summary">다시 시작할 데이터베이스 비우기</string>
     <string name="clear_app_data">앱 데이터 비우기</string>
-    <string name="clear_app_data_summary">Android 데이터용 VLC 비우기</string>
+    <string name="clear_app_data_summary">Android 데이터용 VideoThing 비우기</string>
     <string name="clear_history">히스토리 비우기</string>
     <string name="clear_history_message">사용자의 시청 히스토리, 현재 재생목록 및 진행 히스토리가 손실됩니다</string>
     <string name="set_locale">언어 설정</string>
@@ -591,7 +591,7 @@
     <string name="start_logging">로깅 시작하기</string>
     <string name="stop_logging">로깅 중지하기</string>
     <string name="clear_log">로그 비우기</string>
-    <string name="log_service_title">VLC 로그 기록</string>
+    <string name="log_service_title">VideoThing 로그 기록</string>
     <string name="log_service_text">로그 콘솔 열기</string>
     <string name="copy_to_clipboard">클립보드에 복사하기</string>
     <string name="copied_to_clipboard">로그를 클립보드에 복사했습니다</string>
@@ -612,7 +612,7 @@
     <string name="serious_crash">VLC에 심각한 오류가 발생해서 종료되었습니다.</string>
     <string name="help_us_send_log">다음의 충돌 로그를 보내서 VLC를 개선하도록 도와주세요:</string>
     <string name="ml_crash_send">충돌 로그 보내기</string>
-    <string name="restart_vlc">VLC 재시작하기</string>
+    <string name="restart_vlc">VideoThing 재시작하기</string>
     <string name="send_log">로그 보내기</string>
     <string name="sending_log">로그 전송 중…</string>
 
@@ -687,9 +687,9 @@
     <string name="music_now_playing">지금 재생 중</string>
 
     <!-- Widget -->
-    <string name="widget_name_w">VLC 흰색 위젯</string>
-    <string name="widget_name_b">VLC 검은색 위젯</string>
-    <string name="widget_name_mini_player">VLC 미니 재생기</string>
+    <string name="widget_name_w">VideoThing 흰색 위젯</string>
+    <string name="widget_name_b">VideoThing 검은색 위젯</string>
+    <string name="widget_name_mini_player">VideoThing 미니 재생기</string>
     <string name="widget_old_text">위젯을 업데이트 했습니다!</string>
     <string name="widget_old_description_start">좋은 소식입니다! 우리는 개선된 위젯을 릴리즈했습니다.\n더 나은 응답성과 커스터마이징 기능을 제공합니다.</string>
     <string name="whats_next">다음에 할 작업은 무엇입니까?</string>
@@ -705,9 +705,9 @@
     <string name="allow_settings_access_ringtone_description">VLC에서 이 곡을 전화벨 소리로 등록하려면 사용자의 승인이 필요합니다.</string>
     <string name="allow_settings_access_brightness_title">VLC에서 밝기 모드 변경 허용하기</string>
     <string name="allow_settings_access_brightness_description">VLC에서 밝기 모드를 바꾸려면 사용자의 승인이 필요합니다.</string>
-    <string name="allow_draw_overlays_title">다른 앱 위로 VLC 재생기 팝업 허용하기</string>
+    <string name="allow_draw_overlays_title">다른 앱 위로 VideoThing 재생기 팝업 허용하기</string>
     <string name="allow_sdraw_overlays_description">VLC의 동영상을 다른 앱 위로 띄우려면 사용자의 승인이 필요합니다.</string>
-    <string name="allow_pip">VLC 재생기에서 PIP를 실행하도록 허용하기</string>
+    <string name="allow_pip">VideoThing 재생기에서 PIP를 실행하도록 허용하기</string>
     <string name="allow_pip_description">VLC는 PIP 모드에서 동영상을 표시하려면 이 권한을 부여해야 합니다.</string>
     <string name="permission_ask_again">사용 허락하기</string>
     <string name="pick_file">파일 고르기</string>
@@ -717,9 +717,9 @@
     <string name="permission_onboarding_no_perm">미디어를 자동으로 검색할 수 없습니다.\n스트림 또는 네트워크 미디어만 재생할 수 있습니다</string>
     <string name="permission_onboarding_perm_media">표준 미디어 파일만 자동 검색할 수 있습니다</string>
     <string name="permission_onboarding_perm_all">모든 파일을 자동으로 검색하여 모든 유형의 미디어 또는 압축 파일을 재생할 수 있습니다</string>
-    <string name="exit_app">VLC 닫기</string>
+    <string name="exit_app">VideoThing 닫기</string>
     <string name="exit_app_msg">VLC를 정말 종료할까요?</string>
-    <string name="widget_explanation_title">VLC 위젯</string>
+    <string name="widget_explanation_title">VideoThing 위젯</string>
     <string name="widget_explanation_size">위젯은 다양한 크기와 멋으로 제공됩니다</string>
     <string name="widget_explanation_resize">위젯 유형을 변경하려면 위젯 유형을 길게 누르고 핸들을 사용하여 원하는 크기로 크기를 조정합니다</string>
     <string name="widget_explanation_end">위젯은 사용자 정의가 매우 용이합니다. 여러분의 창의력을 발휘해보세요!</string>
@@ -806,7 +806,7 @@
     <string name="browser_storages">저장소</string>
     <string name="msg_delete_failed">%1$s 미디어 삭제에 실패했습니다</string>
     <string name="renderer_list_title">디스플레이</string>
-    <string name="sdcard_permission_dialog_title">SD 카드에 VLC 쓰기 권한을 부여해야 합니다</string>
+    <string name="sdcard_permission_dialog_title">SD 카드에 VideoThing 쓰기 권한을 부여해야 합니다</string>
     <string name="sdcard_permission_dialog_message">VLC는 쓰기 권한 없이 이 파일을 삭제할 수 없습니다.\nSD 카드로 이동해서 \"선택\"을 누르세요.\n오른쪽 상단 메뉴에서 \"SD 카드 표시\"를 눌러야 할 수도 있습니다</string>
     <string name="dialog_sd_wizard">보여주세요</string>
     <string name="renderers_disconnect">연결 해제</string>
@@ -878,7 +878,7 @@
     <string name="onboarding_theme_title">테마 선택</string>
     <string name="done">완료</string>
     <string name="onboarding_scan_title">미디어 자동 검색</string>
-    <string name="onboarding_all_set">VLC 설정이 완료되었습니다!</string>
+    <string name="onboarding_all_set">VideoThing 설정이 완료되었습니다!</string>
     <string name="onboarding_permission_given">이제 미디어를 자동 검색하고, 외부 자막은 물론 스트림이나 네트워크 미디어를 재생할 수 있습니다</string>
     <string name="daynight_system_explanation">시스템 설정에 따라 VLC가 자동으로 야간 모드로 전환됩니다</string>
     <string name="daynight_legacy_explanation">시간에 맞춰 VLC가 자동으로 야간 모드로 전환됩니다</string>
@@ -922,15 +922,15 @@
     <string name="display_in_grid">격자로 표시</string>
     <string name="dump_db_succes">데이터베이스가 내부 저장소 루트에 덤프되었습니다</string>
     <string name="dump_db_failure">데이터베이스 덤프에 실패했습니다</string>
-    <string name="send_crash_title">VLC 충돌 보고</string>
+    <string name="send_crash_title">VideoThing 충돌 보고</string>
     <string name="send_crash_description">충돌/강제 종료 상황을 설명해서 보내면, VLC 안정성 향상에 도움을 줄 수 있습니다.</string>
     <string name="send_crash_warning">전송에 포함되지 않아야 하는 중요한 데이터를 모두 제거하세요.</string>
     <string name="include_medialib">데이터베이스 포함하기</string>
     <string name="include_logs">로그 포함하기</string>
-    <string name="vlc_reporter">VLC 보고</string>
-    <string name="welcome_beta_title">VLC 베타</string>
-    <string name="welcome_beta_description">VLC 베타 프로그램입니다.\n해당 버전의 VLC는 다수의 버그가 있을 수 있습니다.</string>
-    <string name="welcome_beta_description_bugs">버그를 발견하시면, VLC 포럼이나 버그 트래커를 이용해서 알려주세요.</string>
+    <string name="vlc_reporter">VideoThing 보고</string>
+    <string name="welcome_beta_title">VideoThing 베타</string>
+    <string name="welcome_beta_description">VideoThing 베타 프로그램입니다.\n해당 버전의 VLC는 다수의 버그가 있을 수 있습니다.</string>
+    <string name="welcome_beta_description_bugs">버그를 발견하시면, VideoThing 포럼이나 버그 트래커를 이용해서 알려주세요.</string>
     <string name="welcome_beta_description_crashes">충돌이 발생하면 자동으로 충돌 보고서가 전송됩니다.</string>
     <string name="send">보내기</string>
     <string name="send_crash_action_title">무엇을 하고 싶으십니까?</string>
@@ -974,7 +974,7 @@
     <string name="recently_added">최근에 추가한 항목</string>
     <string name="playback_multiple_errors">여러 미디어를 재생할 수 없습니다</string>
     <string name="clear_media_db_message">진행 상황, 바로찾기 및 생성한 재생 목록을 잃게 되지만 VLC는 Android 설정을 유지합니다.</string>
-    <string name="clear_app_data_message">진행률, 바로찾기, 재생 목록 및 모든 VLC 설정을 잃게 됩니다.</string>
+    <string name="clear_app_data_message">진행률, 바로찾기, 재생 목록 및 모든 VideoThing 설정을 잃게 됩니다.</string>
     <string name="clear">비우기</string>
     <string name="abrepeat_add_first_marker">시작 지점 설정</string>
     <string name="abrepeat_add_second_marker">종료 지점 설정</string>
@@ -1127,7 +1127,7 @@
     <string name="optional_features_warning">이 기능은 베타 버전이며 충돌 및 불안정성을 유발할 수 있습니다</string>
     <string name="network_indexing">네트워크 인덱싱</string>
     <string name="network_indexing_warning">네트워크 인덱싱은 현재 베타 버전입니다.\n알려진 문제:\n• 성능 저하\n\n다른 문제가 발생하면 포럼에 보고해 주십시오.</string>
-    <string name="start_vlc">VLC 시작</string>
+    <string name="start_vlc">VideoThing 시작</string>
     <string name="jump_delay">앞 또는 뒤로 이동 시간 지연</string>
     <string name="long_jump_delay">길게 눌러 앞 또는 뒤로 이동 시 지연 시간</string>
     <string name="jump_delay_summary">%s초</string>
@@ -1218,7 +1218,7 @@
     <string name="widget_show_configure_summary">위젯이 보이지 않을 때에도 우측 상단을 탭하여 설정을 열 수 있습니다</string>
     <string name="seek_backward_content_description">%s초 뒤에서 찾기</string>
     <string name="seek_forward_content_description">%s초 앞에서 찾기</string>
-    <string name="open_vlc">VLC 열기</string>
+    <string name="open_vlc">VideoThing 열기</string>
     <string name="playing">재생 중</string>
     <string name="disable_track">트랙 비활성화</string>
     <string name="ascending">오름차순</string>
