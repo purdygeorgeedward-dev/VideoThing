@@ -5,4 +5,6 @@ Dated record of every push to this repository. Times are Mountain Time (El Paso)
 | Date | Time (MT) | Branch | Commit | What |
 |---|---|---|---|---|
 | 2026-12-13 | 4:54 PM MST | master | `657851ff7` | New README.md with logo and icon; graphics added to docs/images; upstream README moved to docs/README_UPSTREAM.md. No build started. |
-| 2026-12-13 | 4:54 PM MST | master | (this commit) | Added docs/PUSH_LOG.md and docs/DEVELOPER_HANDOFF.md. No build started. |
+| 2026-12-13 | 4:54 PM MST | master | `54c345efa` | Added docs/PUSH_LOG.md and docs/DEVELOPER_HANDOFF.md. No build started. |
+| 2026-12-13 | 5:06 PM MST | master | `771c1150c` | App icon from the TV graphic (adaptive, themed, legacy, drawable/icon); README rewritten funny and less technical; build notes to docs/BUILDING.md; root duplicate graphics removed; couch.png and remote.png moved to docs/images. No build started. |
+| 2026-12-13 | 5:06 PM MST | master | (this commit) | Push log and handoff updated. No build started. |
