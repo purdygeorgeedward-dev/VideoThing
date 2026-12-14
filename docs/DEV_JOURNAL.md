@@ -100,3 +100,8 @@ TV static. Options discussed: static between videos like a channel change, stati
 over the picture now and then, and an old tube TV shut-off when a video closes. It would be a
 layer in the player's overlay stack (application/vlc-android/res/layout/player.xml), not a change
 to the video engine.
+
+**5:25 PM. Static decisions.** George: "No bad reception, but the other two are cool. Or maybe a
+test pattern option." Wanted: static between videos (channel change) and an old tube TV
+shut-off when a video closes. Dropped: random static over the picture. New idea: a test pattern
+option. Not started; project is still on the back burner.
