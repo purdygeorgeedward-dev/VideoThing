@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!-- VideoThing neon green: FAB icon tint was @color/grey50, now @color/grey900 so it reads on green --><!--
   ~ *************************************************************************
   ~  navigation_rail_fab.xml
   ~ **************************************************************************
@@ -29,7 +30,7 @@
         app:useCompatPadding="true"
         app:layout_dodgeInsetEdges="bottom"
         app:srcCompat="@drawable/ic_fab_add"
-        android:tint="@color/grey50"
+        android:tint="@color/grey900"
         app:borderWidth="0dp"
         app:layout_anchor="@+id/navigation"
         app:layout_anchorGravity="top|end"

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- VideoThing neon green: ml_item_seen check mark tinted @color/grey900 so it reads on green (was white) -->
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools"
@@ -144,6 +145,7 @@
                 app:layout_constraintTop_toTopOf="@+id/item_icon"
                 app:layout_goneMarginStart="4dp"
                 app:srcCompat="@drawable/ic_check"
+                app:tint="@color/grey900"
                 tools:visibility="visible" />
 
         <TextView

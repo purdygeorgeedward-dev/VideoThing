@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- VideoThing neon green: screenshot_share icon tint was @color/white, now @color/grey900 so it reads on green -->
 
 
 <!--
@@ -51,7 +52,7 @@
                 android:background="@drawable/rounded_corners_orange"
                 android:padding="4dp"
                 android:src="@drawable/ic_share"
-                app:tint="@color/white" />
+                app:tint="@color/grey900" />
     </FrameLayout>
 
     <View

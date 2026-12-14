@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- VideoThing neon green: FAB icon tint was @color/grey50, now @color/grey900 so it reads on green -->
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:vlc="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools"
@@ -35,7 +36,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 vlc:srcCompat="@drawable/ic_fab_add"
-                android:tint="@color/grey50"
+                android:tint="@color/grey900"
                 vlc:layout_anchor="@+id/fragment_placeholder"
                 vlc:layout_anchorGravity="bottom|end"
                 vlc:layout_behavior="org.videolan.vlc.gui.helpers.FloatingActionButtonBehavior"

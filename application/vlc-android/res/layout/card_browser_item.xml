@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!-- VideoThing neon green: ml_item_seen check mark tinted @color/grey900 so it reads on green (was white) --><!--
   ~ *************************************************************************
   ~  card_browser_item.xml
   ~ **************************************************************************
@@ -166,6 +167,7 @@
                     app:layout_constraintTop_toTopOf="@+id/item_icon"
                     app:layout_goneMarginStart="4dp"
                     app:srcCompat="@drawable/ic_check"
+                    app:tint="@color/grey900"
                     tools:visibility="visible" />
 
             <TextView

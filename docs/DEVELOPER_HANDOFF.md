@@ -25,7 +25,8 @@ Repository: github.com/purdygeorgeedward-dev/video-thing, branch `master`.
 ## Current state
 
 - **On the back burner since 2026-12-13, 5:13 PM** (George: Krimble and Audio Equalizer Pro first).
-  Next step when it resumes: item 1, neon green #B0F800.
+  Exception: item 1 (neon green #B0F800, dark text on green) was done on 2026-12-13 at 5:19 PM,
+  not yet seen on a device. See docs/DEV_JOURNAL.md. Everything else waits.
 
 - App code is still upstream VLC for Android (version base `3.80.0 Alpha 7`), renamed to VideoThing
   in the README only.

@@ -51,3 +51,28 @@ screen floating button icon (main.xml, tint grey50), and fix the layouts with co
 orange background (bookmark and playlist tags, screenshot popup, playback speed dialog,
 feedback warnings, six Remote Access onboarding layouts). Found by code search; a build
 will show anything missed.
+
+**5:19 PM. Item 1 done in code (not yet seen on a device).** George said go ahead with item 1
+while the rest stays on the back burner.
+- colors.xml: the orange50-900 swatches keep their names (so nothing else breaks) but now hold a
+  green ramp built on #B0F800: 50 #F5FFE0, 100 #E6FFB0, 200 #D6FF7D, 300 #C8FF4C, 400 #BAFC1A,
+  500 #B0F800, 600 #A2E600, 700 #94D400, 800 #84BD00, 900 #74A600. The transparent variants and
+  action_mode_light follow. Old values are kept as comments.
+- 24 vector drawables that hard-coded orange (cone icons, launch animation, seek thumb,
+  shuffle/repeat on, theme pickers, onboarding art) now use the same greens. The cone's shadow
+  orange #F46E00 became #8FCC00. Each file has a comment at the top naming the old color.
+- Android TV compose colors (television/.../theme/Color.kt) switched the same way, old lines
+  commented out.
+- Readability: colorOnPrimary and colorOnSecondary are now grey900 in both the light and dark
+  themes (styles.xml), so buttons and chips filled with green get dark text. Dark icons on green
+  for the floating buttons (main, secondary, navigation rail), the screenshot share button, the
+  "seen" check mark on browser items, and the seen badge drawable. The playback speed dialog's
+  stream warning text is dark on its green strip.
+- Checked and left alone: the bookmark/playlist "orange selector" is a thin side bar, the
+  feedback warnings are a green outline, and the Remote Access onboarding "colorPrimary" views
+  are a 2dp line. None put text on green.
+- Not changed: the SVG files in application/resources/assets/images/svg are source art that the
+  build does not package. The emoji drawables keep their yellows.
+- Watch for on the first build: in the light theme, green text and icons on white will be faint
+  (the old orange was too, a bit less). Any Kotlin code that paints white on the primary color at
+  runtime was not found by search and would show up only on the phone.
