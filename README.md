@@ -62,7 +62,7 @@ The source files keep their original copyright notices, like
 
 ## Who's responsible
 
-- **VideoThing, the monster, the logo and the TV:** George Edward Purdy.
+- **VideoThing, the monster, the logo and the TV:** George Edward Purdy (and ChatGPT)...
 - **VLC for Android, LibVLC and Medialibrary:** the VLC authors and [VideoLAN](https://www.videolan.org/), who built the very good player this monster is wearing.
 
 Got a problem with VideoThing? Report it here, not to VideoLAN. They have enough to deal with.
