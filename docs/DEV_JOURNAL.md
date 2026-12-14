@@ -42,3 +42,12 @@ Not run yet.
 first. Next when it resumes: item 1, neon green #B0F800 in
 application/resources/src/main/res/values/colors.xml and the drawables that hard-code #FF8800.
 The build workflow has not been run yet.
+
+**5:15 PM. Item 1 plan approved (for when work resumes).** White on #B0F800 is unreadable
+(contrast about 1.3:1; black on it is about 16:1). Along with the orange-to-green swap in
+colors.xml and the about 79 files that hard-code orange: set colorOnPrimary and
+colorOnSecondary to dark in application/vlc-android/res/values/styles.xml, darken the main
+screen floating button icon (main.xml, tint grey50), and fix the layouts with content on an
+orange background (bookmark and playlist tags, screenshot popup, playback speed dialog,
+feedback warnings, six Remote Access onboarding layouts). Found by code search; a build
+will show anything missed.
