@@ -29,7 +29,7 @@ Android targets, from `settings.gradle.kts`: `minSdk 23`, `targetSdk 36`, `compi
 
 ## Build
 
-There is no GitHub Actions workflow in this repository yet. A build setup is still to be added.
+The GitHub Actions build (manual start only) is described in [BUILD_ANDROID.md](BUILD_ANDROID.md).
 
 The build modes below come from `application/app/build.gradle.kts` and `buildsystem/compile.sh`
 as they stand.

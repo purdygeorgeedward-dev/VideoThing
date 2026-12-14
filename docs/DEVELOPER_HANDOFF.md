@@ -35,9 +35,10 @@ Repository: github.com/purdygeorgeedward-dev/video-thing, branch `master`.
   are commented out in that XML. Legacy mipmap ic_launcher.png and drawable icon.png replaced with
   the TV art; the old VLC PNGs are kept in docs/images/upstream-vlc-icons. The Android TV banner is
   still VLC's. Not yet seen on a device (no build).
-- No GitHub Actions workflow exists yet. A build setup is needed before any APK can be produced.
+- Build workflow: .github/workflows/build-apk.yml, manual start only, documented in
+  docs/BUILD_ANDROID.md (added 2026-12-13). Not run yet. Dev journal: docs/DEV_JOURNAL.md.
 - VLC's orange lives in `application/resources/src/main/res/values/colors.xml` (`orange50` to
-  `orange900`, `#FFF3E0` to `#FF5014`). Neon green hex value not chosen yet (asked George).
+  `orange900`, `#FFF3E0` to `#FF5014`). Neon green chosen 2026-12-13: #B0F800.
 
 ## Difficulty ratings (given 2026-12-13)
 
@@ -45,6 +46,12 @@ Repository: github.com/purdygeorgeedward-dev/video-thing, branch `master`.
 6 Medium (settings already split into about 18 XML screens). 7 Hard, maybe not possible (needs a
 LibVLC check). 8 Medium to hard (runtime theming). 9 Done. 10 Medium. 11 Easy to medium (audio
 delay already in VideoDelayDelegate). 12 Hard (builds on 3 and 4). Build workflow setup: Medium.
+
+## George's decisions on the list (2026-12-13, 5:10 PM)
+
+See docs/DEV_JOURNAL.md for the full list. In short: do 1, 5, 6 (one easy settings screen),
+8 (setting with premade swatches), 10, 13; research 3 (screen position options), 4 (how
+free pinch zoom used to work before the screen mode locks), 7, 11, 12.
 
 ## Notes
 

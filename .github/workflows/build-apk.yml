@@ -1,0 +1,103 @@
+# VideoThing: build a debug APK on GitHub Actions.
+# Runs ONLY when started by hand (Actions tab > "Build VideoThing APK" > Run workflow).
+# Pushes never start it. See docs/BUILD_ANDROID.md.
+#
+# Mirrors upstream VLC's "continuous-app-build" job (buildsystem/gitlab/.gitlab-ci.yml):
+#   compile-remoteaccess.sh --download, compile.sh --init, gradlew assembleDebug.
+# Debug builds pull prebuilt LibVLC and Medialibrary from Maven, so no native compile.
+
+name: Build VideoThing APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to publish the APKs under (leave empty for no release, APKs only as a build artifact)"
+        required: false
+        default: ""
+      release_title:
+        description: "Release title (optional)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      NDK_VERSION: "28.2.13676358"   # AGP 9.x default NDK (developer.android.com AGP release notes)
+    steps:
+      - name: Check out VideoThing
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17   # AGP 9.x minimum JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android NDK and point the build scripts at the SDK and NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;${NDK_VERSION}" "build-tools;36.0.0" "platforms;android-36" > /dev/null
+          echo "ANDROID_SDK=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Restore the fixed signing key (optional)
+        # If the DEBUG_KEYSTORE_BASE64 secret exists, every build is signed with the same key,
+        # so a new APK installs over the old one. Without it, each build gets a new key.
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p ~/.android
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            echo "$DEBUG_KEYSTORE_BASE64" | base64 -d > ~/.android/debug.keystore
+            echo "Using the saved signing key."
+          else
+            echo "No DEBUG_KEYSTORE_BASE64 secret: this APK gets a one-off signing key."
+          fi
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            gradle-9.6.0
+          key: gradle-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml', '**/*.gradle.kts') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Download Remote Access web files (pinned release, checksum verified)
+        run: ./buildsystem/compile-remoteaccess.sh --download
+
+      - name: Set up Gradle wrapper, libvlcjni and VLC sources
+        run: ./buildsystem/compile.sh --init
+
+      - name: Build debug APKs
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: List APKs
+        run: find application/app/build/outputs/apk -name '*.apk' -exec ls -l {} \;
+
+      - name: Upload APKs as build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: videothing-debug-apks
+          path: application/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub release
+        if: ${{ inputs.release_tag != '' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ inputs.release_title != '' && inputs.release_title || inputs.release_tag }}
+          prerelease: true
+          body: |
+            VideoThing debug build from commit ${{ github.sha }}.
+            For Samsung Galaxy and most current phones, install the arm64-v8a APK.
+            Installs as org.videolan.vlc.debug, so it sits next to the real VLC.
+          files: application/app/build/outputs/apk/**/*.apk

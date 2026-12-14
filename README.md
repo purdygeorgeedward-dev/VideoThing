@@ -46,7 +46,7 @@ Everything on this list is **coming soon**. None of it is in the app yet.
 
 ## For the nerds
 
-Build instructions and a map of the code are in [docs/BUILDING.md](docs/BUILDING.md).
+Build instructions are in [docs/BUILD_ANDROID.md](docs/BUILD_ANDROID.md), and a map of the code is in [docs/BUILDING.md](docs/BUILDING.md).
 VLC's original README lives at [docs/README_UPSTREAM.md](docs/README_UPSTREAM.md).
 
 ## The legal bit (no slime here)
