@@ -37,3 +37,8 @@ George's request; build notes moved to docs/BUILDING.md. Couch and remote graphi
 **5:12 PM.** Build workflow written (.github/workflows/build-apk.yml), manual start only,
 modeled on upstream's own app build job. Documented in docs/BUILD_ANDROID.md.
 Not run yet.
+
+**5:12 PM. On the back burner.** George paused VideoThing to finish Krimble and Audio Equalizer Pro
+first. Next when it resumes: item 1, neon green #B0F800 in
+application/resources/src/main/res/values/colors.xml and the drawables that hard-code #FF8800.
+The build workflow has not been run yet.
