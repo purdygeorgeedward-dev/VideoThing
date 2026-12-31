@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- VideoThing: the colors an accent swatch may replace at run time (VtAccent.kt). -->
+<resources>
+    <overlayable name="VtAccent">
+        <policy type="signature">
+            <item type="color" name="orange50" />
+            <item type="color" name="orange100" />
+            <item type="color" name="orange200" />
+            <item type="color" name="orange300" />
+            <item type="color" name="orange400" />
+            <item type="color" name="orange500" />
+            <item type="color" name="orange600" />
+            <item type="color" name="orange700" />
+            <item type="color" name="orange800" />
+            <item type="color" name="orange900" />
+            <item type="color" name="orange500transparent" />
+            <item type="color" name="orange500focus" />
+            <item type="color" name="orange200transparent" />
+            <item type="color" name="orange_800_transparent_10" />
+            <item type="color" name="orange_800_transparent_20" />
+            <item type="color" name="orange_500_transparent_20" />
+        </policy>
+    </overlayable>
+</resources>

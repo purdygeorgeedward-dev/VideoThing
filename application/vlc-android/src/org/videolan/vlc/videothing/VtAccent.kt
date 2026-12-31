@@ -66,6 +66,8 @@ object VtAccent {
             ramp(swatch.color).forEach { (id, color) ->
                 overlay.setResourceValue(context.resources.getResourceName(id), TypedValue.TYPE_INT_COLOR_ARGB8, color, null)
             }
+            // the set of colors declared in app/res/values/overlayable_videothing.xml
+            overlay.setTargetOverlayable("VtAccent")
             transaction.registerFabricatedOverlay(overlay)
         }
         manager.commit(transaction)

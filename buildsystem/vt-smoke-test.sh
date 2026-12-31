@@ -55,16 +55,23 @@ shot 03-after-two-fingers
 has "Reset picture" && note "PASS two-finger zoom showed Reset picture" || note "CHECK two-finger zoom: no Reset picture button seen"
 
 open_options() {
+    # the on-screen controls hide after a few seconds; then the up key opens the player options
+    sleep 6
+    adb shell input keyevent DPAD_UP; sleep 2
+    has "Sleep timer" && return 0
     adb shell input tap 540 700; sleep 1
-    tap "id:player_overlay_adv_function" || { adb shell input tap 540 700; sleep 1; tap "id:player_overlay_adv_function"; }
+    tap "id:player_overlay_adv_function"
 }
 option() {
-    open_options || return 1
+    open_options || { shot "no-options-$$"; return 1; }
     tap "$1" && return 0
     adb shell input swipe 540 1800 540 700 300; sleep 1
-    tap "$1"
+    tap "$1" && return 0
+    shot "missing-option"
+    return 1
 }
 
+has "Reset picture" && tap "Reset picture"
 if option "Color correction"; then
     shot 04-color-panel
     dump && python3 -I buildsystem/vt-find.py /tmp/ui.xml "desc:Color strength" > /tmp/xy && { read -r x y < /tmp/xy; adb shell input tap 150 "$y"; sleep 6; }
