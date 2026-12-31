@@ -78,7 +78,9 @@ jobs:
         run: ./buildsystem/compile-remoteaccess.sh --download
 
       - name: Set up Gradle wrapper, libvlcjni and VLC sources
-        run: ./buildsystem/compile.sh --init
+        run: |
+          set -o pipefail
+          ./buildsystem/compile.sh --init 2>&1 | tee init.log
 
       - name: Work out the version
         run: |
@@ -149,6 +151,7 @@ jobs:
           mkdir -p report
           [ -f build.log ] && grep -nE "^e: |error:|^FAILURE|What went wrong|Caused by" build.log | head -150 > report/errors.txt || true
           [ -f build.log ] && tail -n 250 build.log > report/build-tail.txt || true
+          [ -f init.log ] && tail -n 120 init.log > report/init-tail.txt || true
           echo "run=$GITHUB_RUN_ID ref=$GITHUB_REF_NAME sha=$GITHUB_SHA status=${{ job.status }}" > report/status.txt
           cd report
           git init -q && git checkout -q -b ci-reports && git add -A
