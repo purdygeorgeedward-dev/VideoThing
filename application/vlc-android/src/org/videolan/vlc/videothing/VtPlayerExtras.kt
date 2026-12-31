@@ -143,7 +143,9 @@ class VtPlayerExtras(private val player: VideoPlayerActivity) {
         video.translationX = p.panX * w
         video.translationY = p.panY * h
         video.rotation = p.rotation.toFloat()
-        (video as? TextureView)?.setLayerPaint(if (color.isPlain) null else Paint().apply { colorFilter = ColorMatrixColorFilter(color.matrix()) })
+        // worked out here: inside Paint().apply, "color" would mean the Paint's own color
+        val filter = if (color.isPlain) null else ColorMatrixColorFilter(color.matrix())
+        (video as? TextureView)?.setLayerPaint(filter?.let { Paint().apply { colorFilter = it } })
     }
 
     private fun update(newPicture: VtPicture) {
