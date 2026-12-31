@@ -171,7 +171,8 @@
     <string name="directories">Directories</string>
     <string name="loading">Loading</string>
     <string name="please_wait">Please wait…</string>
-    <string name="nomedia">No media files found, please transfer some files to your device or adjust your preferences.</string>
+    <!-- VideoThing, was: No media files found, please transfer some files to your device or adjust your preferences. -->
+    <string name="nomedia">Nothing to watch. The TV monster checked under the couch. Put some videos on your phone, or check your folder settings.</string>
     <string name="nofav">No favorite found.</string>
     <string name="empty_search">No item found for search %s</string>
     <string name="noplaylist">No playlist found.</string>
@@ -955,7 +956,8 @@
     <string name="removed_from_playlist_anonymous">Item(s) removed from playlist</string>
     <!-- VideoThing rename, was: <string name="welcome_title">Welcome to VLC!</string> -->
     <string name="welcome_title">Welcome to VideoThing!</string>
-    <string name="welcome_subtitle">The free and open source multimedia player</string>
+    <!-- VideoThing, was: The free and open source multimedia player -->
+    <string name="welcome_subtitle">Plays almost anything. Judges nothing.</string>
     <!-- VideoThing rename, was: <string name="permission_media">VLC needs your permission to access media on your device</string> -->
     <string name="permission_media">VideoThing needs your permission to access media on your device</string>
     <!-- VideoThing rename, was: <string name="permission_video">VLC needs your permission to access videos on your device</string> -->

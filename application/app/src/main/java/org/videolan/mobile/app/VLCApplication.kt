@@ -25,6 +25,7 @@ import android.os.Build
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.multidex.MultiDexApplication
+import org.videolan.vlc.videothing.VtAccent
 import dagger.hilt.android.HiltAndroidApp
 import org.videolan.libvlc.Dialog
 import org.videolan.tools.BitmapCache
@@ -44,6 +45,7 @@ class VLCApplication : MultiDexApplication(), Dialog.Callbacks by DialogDelegate
     override fun onCreate() {
         setupApplication()
         super.onCreate()
+        VtAccent.register(this) // VideoThing: chosen accent color
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

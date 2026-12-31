@@ -145,6 +145,15 @@ class VideoTouchDelegate(private val player: VideoPlayerActivity,
                 return true
             }
             else -> {
+                // VideoThing: two fingers move and zoom the picture (replaces the fit/fill pinch below)
+                if (!player.isLocked && touchAction != TOUCH_FASTPLAY && player.fov == 0f && player.vt.onTouch(event)) {
+                    handler.removeCallbacksAndMessages(null)
+                    numberOfTaps = 0
+                    touchAction = TOUCH_IGNORE
+                    touchX = -1f
+                    touchY = -1f
+                    return true
+                }
                 if (!player.isLocked && touchAction != TOUCH_FASTPLAY) {
                     scaleGestureDetector.onTouchEvent(event)
                     if (scaleGestureDetector.isInProgress) {

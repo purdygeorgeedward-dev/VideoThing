@@ -81,7 +81,7 @@
                 android:layout_height="80dp"
                 android:layout_gravity="center"
                 android:visibility="invisible"
-                app:srcCompat="@drawable/ic_cone_o" />
+                app:srcCompat="@drawable/icon" /><!-- VideoThing: was @drawable/ic_cone_o -->
 
         <androidx.appcompat.widget.ViewStubCompat
                 android:id="@+id/player_info_stub"

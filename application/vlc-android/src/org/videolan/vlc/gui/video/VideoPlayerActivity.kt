@@ -177,6 +177,7 @@ import org.videolan.tools.putSingle
 import org.videolan.tools.setGone
 import org.videolan.tools.setInvisible
 import org.videolan.tools.setVisible
+import org.videolan.vlc.videothing.VtPlayerExtras
 import org.videolan.vlc.BuildConfig
 import org.videolan.vlc.PlaybackService
 import org.videolan.vlc.R
@@ -255,6 +256,9 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
     var service: PlaybackService? = null
     lateinit var medialibrary: Medialibrary
     var videoLayout: VLCVideoLayout? = null
+
+    /** VideoThing: move/zoom, color, sync panels and the TV effects. */
+    val vt by lazy { VtPlayerExtras(this) }
     lateinit var displayManager: DisplayManager
     var rootView: View? = null
     var videoUri: Uri? = null
@@ -571,6 +575,7 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
         }
 
         videoLayout = findViewById(R.id.video_layout)
+        vt.setup()
 
         /* Loading view */
         loadingImageView = findViewById(R.id.player_overlay_loading)
@@ -658,7 +663,9 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (optionsDelegate?.isShowing() == true) {
+                if (vt.onBack()) {
+                    // VideoThing: back closes its panel or test pattern first
+                } else if (optionsDelegate?.isShowing() == true) {
                     optionsDelegate?.hide()
                 } else if (resizeDelegate.isShowing()) {
                     resizeDelegate.hideResizeOverlay()
@@ -1049,7 +1056,8 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
             }
             val mediaPlayer = mediaplayer
             if (!displayManager.isOnRenderer) videoLayout?.let {
-                mediaPlayer.attachViews(it, displayManager, true, false)
+                // VideoThing: was attachViews(it, displayManager, true, false)
+                mediaPlayer.attachViews(it, displayManager, true, vt.useTextureForAttach())
                 val size = if (isBenchmark) MediaPlayer.ScaleType.SURFACE_FILL else MediaPlayer.ScaleType.entries[settings.getInt(VIDEO_RATIO, MediaPlayer.ScaleType.SURFACE_BEST_FIT.ordinal)]
                 mediaPlayer.videoScale = size
             }
@@ -1133,6 +1141,11 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
             Permissions.askWriteStoragePermission(this, false){}
             return
         }
+        // VideoThing: with color correction on, the frame comes from the TextureView
+        if (vt.textureInUse) {
+            saveTextureScreenshot()
+            return
+        }
         lifecycleScope.launch {
             withContext(Dispatchers.IO) {
                 videoLayout?.findViewById<FrameLayout>(R.id.player_surface_frame)?.let {
@@ -1176,6 +1189,24 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
 
     }
 
+    private fun saveTextureScreenshot() {
+        val bitmap = vt.textureBitmap()
+        val view = vt.videoView()
+        if (bitmap == null || view == null) {
+            UiTools.snacker(this, R.string.screenshot_error)
+            return
+        }
+        AndroidDevices.MediaFolders.EXTERNAL_PUBLIC_SCREENSHOTS_URI_DIRECTORY.toFile().mkdirs()
+        val name = "vlc_${SimpleDateFormat("yyyyMMdd_HHmmss").format(Date())}.jpg"
+        val dst = File(AndroidDevices.MediaFolders.EXTERNAL_PUBLIC_SCREENSHOTS_URI_DIRECTORY.path + "/" + name)
+        val coords = IntArray(2)
+        view.getLocationOnScreen(coords)
+        if (BitmapUtil.saveOnDisk(bitmap, dst.absolutePath, publish = true, context = this))
+            screenshotDelegate.takeScreenshot(dst, bitmap, coords, view.width, view.height)
+        else
+            UiTools.snacker(this, R.string.screenshot_error)
+    }
+
     private fun cleanUI() {
 
         rootView?.run { keepScreenOn = false }
@@ -1202,6 +1233,8 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
 
     open fun exit(resultCode: Int) {
         if (isFinishing) return
+        // VideoThing: tube TV shut-off first, then leave
+        if (vt.interceptExit { exit(resultCode) }) return
         val resultIntent = Intent(ACTION_RESULT)
         videoUri?.let { uri ->
             service?.run {
@@ -1581,6 +1614,7 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
                 MediaPlayer.Event.Paused -> overlayDelegate.updateOverlayPausePlay()
                 MediaPlayer.Event.Opening -> {
                     forcedTime = -1
+                    vt.onMediaOpening(service.currentMediaWrapper?.uri)
                     if (!subtitlesExtraPath.isNullOrEmpty()) {
                         service.addSubtitleTrack(subtitlesExtraPath!!, true)
                         subtitlesExtraPath = null
@@ -1755,10 +1789,13 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
         val preferMatchFrameRate =
             settings.getBoolean(KEY_VIDEO_MATCH_FRAME_RATE, false)
         if (preferMatchFrameRate) {
-            val surfaceView = rootView?.findViewById<View>(R.id.surface_video) as SurfaceView
-            FrameRateManager(this, service!!).matchFrameRate(surfaceView, window)
+            // VideoThing: a TextureView has no surface_video, so only match when there is one
+            (rootView?.findViewById<View>(R.id.surface_video) as? SurfaceView)?.let {
+                FrameRateManager(this, service!!).matchFrameRate(it, window)
+            }
         }
         overlayDelegate.updatePlaybackSpeedChip()
+        vt.onPlaying()
     }
 
     private fun handleVout(voutCount: Int) {

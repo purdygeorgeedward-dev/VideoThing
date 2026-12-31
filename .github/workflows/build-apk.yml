@@ -77,6 +77,11 @@ jobs:
       - name: Download Remote Access web files (pinned release, checksum verified)
         run: ./buildsystem/compile-remoteaccess.sh --download
 
+      - name: Give git a name   # compile.sh applies patches to the VLC sources with git am
+        run: |
+          git config --global user.name "VideoThing build"
+          git config --global user.email "build@users.noreply.github.com"
+
       - name: Set up Gradle wrapper, libvlcjni and VLC sources
         run: |
           set -o pipefail

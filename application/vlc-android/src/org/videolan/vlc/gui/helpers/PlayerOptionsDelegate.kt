@@ -79,6 +79,11 @@ private const val ID_AUDIO_CONTROL_SETTING = 20L
 private const val ID_SAFE_MODE_LOCK = 21L
 private const val ID_SAFE_MODE_UNLOCK = 22L
 private const val ID_SHARE = 23L
+// VideoThing
+private const val ID_VT_SCREEN = 101L
+private const val ID_VT_COLOR = 102L
+private const val ID_VT_SYNC = 103L
+private const val ID_VT_PATTERN = 104L
 @SuppressLint("ShowToast")
 class PlayerOptionsDelegate(val activity: FragmentActivity, val service: PlaybackService, private val showABReapeat:Boolean = true)  {
 
@@ -103,6 +108,12 @@ class PlayerOptionsDelegate(val activity: FragmentActivity, val service: Playbac
         if (!this::recyclerview.isInitialized || PlayerController.playbackState == PlaybackStateCompat.STATE_STOPPED) return
         val options = mutableListOf<PlayerOption>()
         if (video) options.add(PlayerOption(ID_LOCK_PLAYER, R.drawable.ic_lock_player, res.getString(R.string.lock)))
+        if (video && primary && !isChromecast && !Settings.showTvUi) {
+            options.add(PlayerOption(ID_VT_SCREEN, R.drawable.ic_player_ratio, res.getString(R.string.vt_screen_setup)))
+            options.add(PlayerOption(ID_VT_COLOR, R.drawable.ic_vt_color, res.getString(R.string.vt_color)))
+            options.add(PlayerOption(ID_VT_SYNC, R.drawable.ic_delay, res.getString(R.string.vt_sync)))
+            options.add(PlayerOption(ID_VT_PATTERN, R.drawable.ic_browser_tvshow, res.getString(R.string.vt_test_pattern)))
+        }
         options.add(PlayerOption(ID_SLEEP, R.drawable.ic_sleep, res.getString(R.string.sleep_title)))
         if (!isChromecast) options.add(PlayerOption(ID_PLAYBACK_SPEED, R.drawable.ic_speed, res.getString(R.string.playback_speed)))
         options.add(PlayerOption(ID_JUMP_TO, R.drawable.ic_jumpto, res.getString(R.string.jump_to_time)))
@@ -226,6 +237,16 @@ class PlayerOptionsDelegate(val activity: FragmentActivity, val service: Playbac
                 setShuffle()
             }
             ID_PASSTHROUGH -> togglePassthrough()
+            ID_VT_SCREEN, ID_VT_COLOR, ID_VT_SYNC, ID_VT_PATTERN -> {
+                hide()
+                val extras = (activity as VideoPlayerActivity).vt
+                when (option.id) {
+                    ID_VT_SCREEN -> extras.showScreenPanel()
+                    ID_VT_COLOR -> extras.showColorPanel()
+                    ID_VT_SYNC -> extras.showSyncPanel()
+                    else -> extras.showTestPattern()
+                }
+            }
             ID_ABREPEAT -> {
                 hide()
                 service.playlistManager.toggleABRepeat()

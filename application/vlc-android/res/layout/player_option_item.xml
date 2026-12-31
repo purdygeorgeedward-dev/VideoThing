@@ -14,6 +14,7 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:focusable="true"
+            android:minHeight="56dp"
             android:padding="8dp">
 
         <ImageView
@@ -32,6 +33,7 @@
                 android:layout_height="wrap_content"
                 android:text="@{option.title}"
                 android:textAppearance="@style/VLC.CtxTitle"
+                android:textSize="18sp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/option_icon"

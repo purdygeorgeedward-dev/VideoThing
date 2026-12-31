@@ -13,6 +13,12 @@
     </style>
 
     <style name="Theme.VLC.Apearance" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- VideoThing: rounder, friendlier menus and dialogs -->
+        <item name="popupMenuStyle">@style/Widget.VT.PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/Widget.VT.PopupMenu</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.VT.PopupMenu.Overflow</item>
+        <item name="dialogCornerRadius">22dp</item>
+
         <item name="toolbar_popup_style">@style/ThemeOverlay.MaterialComponents</item>
         <item name="actionMenuTextColor">@color/white</item>
 
@@ -53,7 +59,8 @@
         <item name="round_background">@drawable/round_background</item>
         <item name="bottom_sheet_background">@color/white</item>
         <item name="bookmark_background">@color/white_transparent_90</item>
-        <item name="bottom_sheet_radius">16dp</item>
+        <!-- VideoThing: was 16dp -->
+        <item name="bottom_sheet_radius">26dp</item>
         <item name="bottom_navigation_color">@color/grey700</item>
         <item name="header_background">@color/whitetransparent_ea</item>
         <item name="background_default_darker">@color/grey200</item>
@@ -212,6 +219,12 @@
     </style>
 
     <style name="Theme.VLC.Apearance.Black" parent="Theme.MaterialComponents.NoActionBar">
+        <!-- VideoThing: rounder, friendlier menus and dialogs -->
+        <item name="popupMenuStyle">@style/Widget.VT.PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/Widget.VT.PopupMenu</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.VT.PopupMenu.Overflow</item>
+        <item name="dialogCornerRadius">22dp</item>
+
         <item name="toolbar_popup_style">@style/ThemeOverlay.MaterialComponents.Dark</item>
 
         <item name="android:gridViewStyle">@style/Theme.VLC.List</item>
@@ -249,7 +262,8 @@
         <item name="round_background">@drawable/round_background_dark</item>
         <item name="bottom_sheet_background">@color/grey875</item>
         <item name="bookmark_background">@color/black_transparent_80</item>
-        <item name="bottom_sheet_radius">16dp</item>
+        <!-- VideoThing: was 16dp -->
+        <item name="bottom_sheet_radius">26dp</item>
         <item name="bottom_navigation_color">@color/grey500</item>
         <item name="header_background">@color/dark_background</item>
         <item name="background_default_darker">@color/grey875</item>
@@ -747,4 +761,13 @@
         <item name="cardElevation">0dp</item>
     </style>
 
+    <!-- VideoThing menus -->
+    <style name="Widget.VT.PopupMenu" parent="Widget.MaterialComponents.PopupMenu">
+        <item name="android:popupBackground">@drawable/vt_menu_background</item>
+        <item name="android:popupElevation">12dp</item>
+    </style>
+    <style name="Widget.VT.PopupMenu.Overflow" parent="Widget.MaterialComponents.PopupMenu.Overflow">
+        <item name="android:popupBackground">@drawable/vt_menu_background</item>
+        <item name="android:popupElevation">12dp</item>
+    </style>
 </resources>

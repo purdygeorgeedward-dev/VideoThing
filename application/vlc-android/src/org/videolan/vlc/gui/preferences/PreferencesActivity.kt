@@ -40,6 +40,7 @@ import org.videolan.tools.RESULT_RESTART
 import org.videolan.tools.RESULT_RESTART_APP
 import org.videolan.tools.RESULT_UPDATE_ARTISTS
 import org.videolan.tools.Settings
+import org.videolan.vlc.videothing.PreferencesEasy
 import org.videolan.vlc.PlaybackService
 import org.videolan.vlc.R
 import org.videolan.vlc.gui.BaseActivity
@@ -74,7 +75,10 @@ class PreferencesActivity : BaseActivity() {
         setSupportActionBar(findViewById<View>(R.id.main_toolbar) as Toolbar)
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()
-                    .replace(R.id.fragment_placeholder, PreferencesFragment().apply { if (intent.hasExtra(EXTRA_PREF_END_POINT)) arguments = bundleOf(EXTRA_PREF_END_POINT to intent.parcelable(EXTRA_PREF_END_POINT)) })
+                    .replace(R.id.fragment_placeholder,
+                            // VideoThing: the easy screen first, unless we were asked for a specific setting
+                            if (intent.hasExtra(EXTRA_PREF_END_POINT)) PreferencesFragment().apply { arguments = bundleOf(EXTRA_PREF_END_POINT to intent.parcelable(EXTRA_PREF_END_POINT)) }
+                            else PreferencesEasy())
                     .commit()
         }
         mAppBarLayout = findViewById(R.id.appbar)
