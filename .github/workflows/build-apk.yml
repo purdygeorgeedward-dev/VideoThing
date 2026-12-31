@@ -1,6 +1,7 @@
 # VideoThing: build a debug APK on GitHub Actions.
-# Runs ONLY when started by hand (Actions tab > "Build VideoThing APK" > Run workflow).
-# Pushes never start it. See docs/BUILD_ANDROID.md.
+# Runs when started by hand, or on a push to a build/... branch (build and test only)
+# or a release-<tag> branch (build, test, then publish release <tag>).
+# Pushes to master never start it. See docs/BUILD_ANDROID.md.
 #
 # Mirrors upstream VLC's "continuous-app-build" job (buildsystem/gitlab/.gitlab-ci.yml):
 #   compile-remoteaccess.sh --download, compile.sh --init, gradlew assembleDebug.
@@ -9,6 +10,10 @@
 name: Build VideoThing APK
 
 on:
+  push:
+    branches:
+      - "build/**"
+      - "release-**"
   workflow_dispatch:
     inputs:
       release_tag:
@@ -75,11 +80,30 @@ jobs:
       - name: Set up Gradle wrapper, libvlcjni and VLC sources
         run: ./buildsystem/compile.sh --init
 
+      - name: Work out the version
+        run: |
+          case "$GITHUB_REF_NAME" in
+            release-*) TAG="${GITHUB_REF_NAME#release-}" ;;
+            *) TAG="${INPUT_TAG}" ;;
+          esac
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "VT_VERSION=${TAG:-test-$(git rev-parse --short HEAD)}" >> "$GITHUB_ENV"
+        env:
+          INPUT_TAG: ${{ inputs.release_tag }}
+
       - name: Build debug APKs
-        run: ./gradlew assembleDebug --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebug -PsplitAbi=true -PvtVersion="${VT_VERSION#v}" --stacktrace 2>&1 | tee build.log
 
       - name: List APKs
-        run: find application/app/build/outputs/apk -name '*.apk' -exec ls -l {} \;
+        run: |
+          mkdir -p report
+          find application/app/build/outputs/apk -name '*.apk' -exec ls -l {} \; | tee report/apks.txt
+          AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt2"
+          APK=$(find application/app/build/outputs/apk -name '*arm64-v8a.apk' | head -1)
+          "$AAPT" dump badging "$APK" | grep -E "^package|application-label:|application:|launchable|native-code" > report/badging.txt
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$APK" >> report/badging.txt || true
 
       - name: Upload APKs as build artifact
         uses: actions/upload-artifact@v4
@@ -88,16 +112,47 @@ jobs:
           path: application/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
 
+      - name: Install ffmpeg for the test video
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install and launch in an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          script: bash buildsystem/vt-smoke-test.sh
+
       - name: Publish GitHub release
-        if: ${{ inputs.release_tag != '' }}
+        if: ${{ env.TAG != '' }}
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.release_tag }}
+          tag_name: ${{ env.TAG }}
           target_commitish: ${{ github.sha }}
-          name: ${{ inputs.release_title != '' && inputs.release_title || inputs.release_tag }}
+          name: ${{ inputs.release_title != '' && inputs.release_title || format('VideoThing {0}', env.TAG) }}
           prerelease: true
-          body: |
-            VideoThing debug build from commit ${{ github.sha }}.
-            For Samsung Galaxy and most current phones, install the arm64-v8a APK.
-            Installs as org.videolan.vlc.debug, so it sits next to the real VLC.
-          files: application/app/build/outputs/apk/**/*.apk
+          body_path: docs/RELEASE_NOTES.md
+          files: |
+            application/app/build/outputs/apk/**/*arm64-v8a.apk
+            application/app/build/outputs/apk/**/*armeabi-v7a.apk
+
+      - name: Save the build report
+        # Screenshots and the end of the build log go to the ci-reports branch.
+        if: always()
+        run: |
+          mkdir -p report
+          [ -f build.log ] && grep -nE "^e: |error:|^FAILURE|What went wrong|Caused by" build.log | head -150 > report/errors.txt || true
+          [ -f build.log ] && tail -n 250 build.log > report/build-tail.txt || true
+          echo "run=$GITHUB_RUN_ID ref=$GITHUB_REF_NAME sha=$GITHUB_SHA status=${{ job.status }}" > report/status.txt
+          cd report
+          git init -q && git checkout -q -b ci-reports && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Build report $GITHUB_RUN_ID [skip ci]"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" ci-reports
+        env:
+          GH_TOKEN: ${{ github.token }}

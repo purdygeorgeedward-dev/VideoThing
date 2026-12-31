@@ -101,7 +101,9 @@ android {
         abi {
             val taskNames = gradle.startParameter.taskNames
             val isReleaseBuild = taskNames.any { it.lowercase().contains(Regex("assemble.*release")) }
-            isEnable = isReleaseBuild
+            // VideoThing (Dec 31, 2026): -PsplitAbi also splits debug builds, so the phone APK stays small.
+            // was: isEnable = isReleaseBuild
+            isEnable = isReleaseBuild || providers.gradleProperty("splitAbi").isPresent
             reset()
             include("x86", "x86_64", "armeabi-v7a", "arm64-v8a")
         }
@@ -125,8 +127,11 @@ android {
             }
 
             outputImpl?.versionCodeOverride = 10000000 + (variant.versionCode) + abiCode
-            var outputName = "VLC-Android-"
-            outputName += variant.versionName.replace(" ", "-")
+            // VideoThing (Dec 31, 2026): file name carries our name and release tag.
+            // was: var outputName = "VLC-Android-"
+            //      outputName += variant.versionName.replace(" ", "-")
+            var outputName = "VideoThing-"
+            outputName += providers.gradleProperty("vtVersion").orNull ?: variant.versionName.replace(" ", "-")
             if (variant.buildType.name == "debug") outputName += "-debug"
             outputName += "-$abiName.apk"
             outputImpl?.outputFileName = outputName
