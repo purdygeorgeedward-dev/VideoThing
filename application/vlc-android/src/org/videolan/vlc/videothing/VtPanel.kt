@@ -51,7 +51,7 @@ class VtPanel(private val activity: Activity, private val root: ViewGroup, title
         val landscape = metrics.widthPixels > metrics.heightPixels
         val params = FrameLayout.LayoutParams(
                 if (landscape) min(dp(380), metrics.widthPixels / 2) else ViewGroup.LayoutParams.MATCH_PARENT,
-                if (landscape) ViewGroup.LayoutParams.MATCH_PARENT else (metrics.heightPixels * .52f).toInt(),
+                if (landscape) ViewGroup.LayoutParams.MATCH_PARENT else (metrics.heightPixels * .45f).toInt(),
                 if (landscape) Gravity.END else Gravity.BOTTOM)
         params.setMargins(dp(6), dp(6), dp(6), dp(6))
         root.addView(scroll, params)

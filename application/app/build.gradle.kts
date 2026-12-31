@@ -15,6 +15,9 @@ android {
 
     packaging {
         jniLibs {
+            // VideoThing (Dec 31, 2026): compress the native libraries, so the APK is a much
+            // smaller download on mobile data
+            useLegacyPackaging = true
             pickFirsts += listOf(
                 "lib/armeabi-v7a/libc++_shared.so",
                 "lib/armeabi/libc++_shared.so",

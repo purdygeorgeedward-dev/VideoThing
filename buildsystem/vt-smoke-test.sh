@@ -67,13 +67,15 @@ option() {
 
 if option "Color correction"; then
     shot 04-color-panel
-    dump && python3 -I buildsystem/vt-find.py /tmp/ui.xml "desc:Color strength" > /tmp/xy && { read -r x y < /tmp/xy; adb shell input tap 150 "$y"; sleep 4; }
+    dump && python3 -I buildsystem/vt-find.py /tmp/ui.xml "desc:Color strength" > /tmp/xy && { read -r x y < /tmp/xy; adb shell input tap 150 "$y"; sleep 6; }
     shot 05-color-changed
+    adb shell input swipe 540 2200 540 1500 300; sleep 1
     tap "Reset"; tap "Close"
 fi
 if option "Screen setup"; then
     shot 06-screen-panel
-    tap "Turn"; sleep 3; shot 07-turned
+    adb shell input swipe 540 2200 540 1400 400; sleep 1
+    tap "Turn"; sleep 4; shot 07-turned
     tap "Reset"; tap "Close"
 fi
 if option "Sound sync"; then shot 08-sound-sync; tap "Close"; fi
@@ -83,7 +85,7 @@ if option "Test pattern"; then shot 09-test-pattern; adb shell input keyevent BA
 adb shell input keyevent BACK; sleep 0.2; shot 10-shut-off; sleep 3; shot 11-back-in-app
 
 adb shell am start -W -n $PREFS > /dev/null; sleep 4; shot 12-easy-settings
-if tap "Accent color"; then tap "Pink"; shot 13-restart-ask; fi
+if tap "Accent color"; then tap "Pink"; sleep 3; shot 13-accent-live; fi
 
 status=0
 adb logcat -d > /tmp/logcat.txt

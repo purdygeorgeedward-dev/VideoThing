@@ -2,7 +2,8 @@
 set -x
 dev=""
 for e in /dev/input/event*; do
-    if getevent -lp $e | grep -q ABS_MT_POSITION_X; then dev=$e; break; fi
+    # one touch screen per display; _1 is the main one
+    if getevent -lp $e | grep -q 'virtio_input_multi_touch_1"'; then dev=$e; break; fi
 done
 [ -n "$dev" ] || { echo "no touch device"; exit 1; }
 maxx=$(getevent -lp $dev | grep ABS_MT_POSITION_X | sed 's/.*max \([0-9]*\).*/\1/')

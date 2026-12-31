@@ -95,17 +95,28 @@ class VtPlayerExtras(private val player: VideoPlayerActivity) {
         val index = parent.indexOfChild(old)
         val fresh = VLCVideoLayout(player)
         fresh.id = old.id
-        val scale = service.mediaplayer.videoScale
-        service.mediaplayer.detachViews()
+        val mediaPlayer = service.mediaplayer
+        val scale = mediaPlayer.videoScale
+        val time = service.getTime()
+        mediaPlayer.setVideoTrackEnabled(false)
+        mediaPlayer.detachViews()
         old.removeOnLayoutChangeListener(layoutListener)
         parent.removeViewAt(index)
         parent.addView(fresh, index, old.layoutParams)
         fresh.addOnLayoutChangeListener(layoutListener)
         player.videoLayout = fresh
         textureInUse = true
-        service.mediaplayer.attachViews(fresh, player.displayManager, true, true)
-        service.mediaplayer.videoScale = scale
-        fresh.post { apply() }
+        mediaPlayer.attachViews(fresh, player.displayManager, true, true)
+        mediaPlayer.videoScale = scale
+        // switch the picture back on once the new surface exists, and seek in place
+        // so the decoder has a full frame to show right away
+        fresh.postDelayed({
+            if (player.videoLayout !== fresh || mediaPlayer.isReleased) return@postDelayed
+            mediaPlayer.setVideoTrackEnabled(true)
+            mediaPlayer.updateVideoSurfaces()
+            if (service.isSeekable) player.seek(time)
+            apply()
+        }, 350)
     }
 
     /** The view libVLC draws the picture on (not the subtitle surface). */

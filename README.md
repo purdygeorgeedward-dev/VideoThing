@@ -20,27 +20,23 @@ It plays the same files VLC plays. It just looks at you while it does it.
 This is **not** the official VLC app. VideoLAN didn't make it, didn't approve it, and
 should not be blamed for the drool.
 
-## Is it finished?
-
-Not even close. The monster has been born, named and given a face. On the inside it's still
-plain VLC, still wearing its orange traffic cone. The transformation is underway.
-
-## What it's going to do
+## What it does that the orange one doesn't
 
 <img src="docs/images/remote.png" alt="A neon green remote control with an angry eyeball and purple buttons" width="200" align="right">
 
-Everything on this list is **coming soon**. None of it is in the app yet.
-
-- **Goes green.** Every last bit of VLC orange gets turned neon green. The cone is not invited.
-- **Your colors, your monster.** Pick the accent color yourself if neon green isn't your thing. (It should be.)
-- **Shove the picture around.** Two fingers, any direction. Put the video wherever you want it.
-- **Pinch to zoom.** Smooth zooming, not just "fit" or "fill".
-- **Remembers your favorite setups.** Save how you like the picture placed and stretched, evenly or not, and bring it back whenever you want.
-- **Lip sync that isn't a chore.** Lining up the audio with the mouths should take one second, not a trip through the menus.
-- **Color fixes.** Make a too-dark or too-washed-out video look right, if the engine allows it.
+- **Shove the picture around.** Two fingers: move it anywhere, zoom it as far as you like.
+- **Remembers your setups.** Stretch it, turn it, mirror it, save it, even use it on every video.
+- **Color fixes.** Too dark? Too washed out? Everyone looks seasick? Sliders.
+- **Lip sync without the menus.** Tap I SEE IT, tap I HEAR IT, done.
+- **Old TV tricks.** Static when the video changes, a tube shut-off when you leave, and a test pattern starring the monster.
+- **Your colors.** Neon green, or pick another swatch (Android 14 and up). Classic orange is allowed. We won't ask.
 - **Settings for humans.** The normal stuff up front. The weird stuff locked in the Advanced basement.
-- **Prettier menus.** Because the monster has standards.
-- **Old tricks, new teeth.** We're going through every feature desktop VLC and older Android versions ever had, and bringing back the good ones.
+
+Everything new is in the player's three-dot menu or in Settings.
+
+## Is it finished?
+
+It's an early test version. The monster has been fed, but it hasn't been to many phones yet.
 
 <br clear="right">
 

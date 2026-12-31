@@ -2,21 +2,29 @@
  * VideoThing additions (Dec 31, 2026): accent color with ready-made swatches.
  *
  * The app's accent lives in the orange50..orange900 color resources (now neon green). On
- * Android 11 and later, Material's ColorResourcesOverride swaps those values per activity.
+ * Android 14 and later an app may lay a runtime overlay over its own resources, so a swatch
+ * simply replaces those values. The system keeps the overlay across restarts.
  */
 package org.videolan.vlc.videothing
 
-import android.app.Activity
-import android.app.Application
+import android.content.Context
+import android.content.om.FabricatedOverlay
+import android.content.om.OverlayManager
+import android.content.om.OverlayManagerTransaction
 import android.graphics.Color
 import android.os.Build
-import android.os.Bundle
+import android.util.Log
+import android.util.TypedValue
+import androidx.annotation.RequiresApi
+import androidx.core.content.edit
 import androidx.core.graphics.ColorUtils
-import com.google.android.material.color.ColorResourcesOverride
 import org.videolan.tools.Settings
 import org.videolan.vlc.R
 
 object VtAccent {
+
+    private const val OVERLAY = "vt_accent"
+    private const val APPLIED = "vt_accent_applied"
 
     enum class Swatch(val key: String, val label: Int, val color: Int) {
         GREEN("green", R.string.vt_accent_green, Color.parseColor("#B0F800")),
@@ -29,28 +37,38 @@ object VtAccent {
         YELLOW("yellow", R.string.vt_accent_yellow, Color.parseColor("#FFE234"))
     }
 
-    val supported get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+    val supported get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
 
     fun current(key: String?) = Swatch.entries.firstOrNull { it.key == key } ?: Swatch.GREEN
 
-    fun register(application: Application) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
-        application.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
-            override fun onActivityPreCreated(activity: Activity, savedInstanceState: Bundle?) = applyTo(activity)
-            override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
-            override fun onActivityStarted(activity: Activity) {}
-            override fun onActivityResumed(activity: Activity) {}
-            override fun onActivityPaused(activity: Activity) {}
-            override fun onActivityStopped(activity: Activity) {}
-            override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
-            override fun onActivityDestroyed(activity: Activity) {}
-        })
+    /** Make the app's colors match the chosen swatch. Does nothing if they already do. */
+    fun sync(context: Context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return
+        val settings = Settings.getInstance(context)
+        val swatch = current(settings.getString(VtPrefs.ACCENT, null))
+        if (swatch == current(settings.getString(APPLIED, null))) return
+        try {
+            commit(context, swatch)
+            settings.edit { putString(APPLIED, swatch.key) }
+        } catch (e: Exception) {
+            Log.w("VideoThing", "could not change the accent color", e)
+        }
     }
 
-    private fun applyTo(activity: Activity) {
-        val swatch = current(Settings.getInstance(activity).getString(VtPrefs.ACCENT, null))
-        if (swatch == Swatch.GREEN) return
-        ColorResourcesOverride.getInstance()?.applyIfPossible(activity, ramp(swatch.color))
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun commit(context: Context, swatch: Swatch) {
+        val manager = context.getSystemService(OverlayManager::class.java) ?: return
+        val overlay = FabricatedOverlay(OVERLAY, context.packageName)
+        val transaction = OverlayManagerTransaction.newInstance()
+        if (swatch == Swatch.GREEN) {
+            transaction.unregisterFabricatedOverlay(overlay.identifier)
+        } else {
+            ramp(swatch.color).forEach { (id, color) ->
+                overlay.setResourceValue(context.resources.getResourceName(id), TypedValue.TYPE_INT_COLOR_ARGB8, color, null)
+            }
+            transaction.registerFabricatedOverlay(overlay)
+        }
+        manager.commit(transaction)
     }
 
     private fun ramp(base: Int): Map<Int, Int> {

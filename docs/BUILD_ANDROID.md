@@ -5,16 +5,18 @@ Written 2026-12-13. Source of truth for how VideoThing builds. Keep it current.
 ## How a build runs
 
 Builds run on GitHub Actions, in the workflow `.github/workflows/build-apk.yml`
-("Build VideoThing APK").
+("Build VideoThing APK"). Pushing to master never starts one. It starts when:
 
-- **It only runs when started by hand.** Pushing code never starts a build.
-- To start one on the phone: open the repo on GitHub, tap **Actions**, tap
-  **Build VideoThing APK**, tap **Run workflow**.
-  - Leave **Release tag** empty to get the APKs only as a downloadable build artifact
-    (on the finished run's page, under Artifacts, as a zip).
-  - Fill in **Release tag** (for example `v0.1.0-test1`) to also publish a GitHub
-    pre-release with the APKs attached. Then the APK has a direct download link on the
-    repo's Releases page.
+- someone pushes a `build/...` branch (build and emulator check only), or
+- someone pushes a `release-<tag>` branch, for example `release-v0.1.0-alpha.1`
+  (build, emulator check, then publish GitHub pre-release `<tag>` if the check passes; the
+  release text comes from `docs/RELEASE_NOTES.md`, so update it first), or
+- it is started by hand: repo on GitHub, **Actions**, **Build VideoThing APK**, **Run workflow**.
+
+A commit whose message has `[skip ci]` does not start a build, even on those branches.
+
+Each run writes screenshots, build errors and crash logs to the `ci-reports` branch
+(overwritten each time).
 
 ## What the workflow does
 
@@ -37,11 +39,18 @@ It copies upstream VLC's own app build job (`continuous-app-build` in
 
 ## The APKs
 
-The app splits by processor type, so one build makes four APKs:
-`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`. The Samsung Galaxy A26 needs **arm64-v8a**.
+`-PsplitAbi=true` splits the debug build by processor type. The release carries
+`arm64-v8a` (Samsung Galaxy A26 and most phones) and `armeabi-v7a` (older phones).
+File names are `VideoThing-<version>-debug-<abi>.apk`.
 
 Debug builds install as `org.videolan.vlc.debug`, so VideoThing sits next to a real VLC
 install without replacing it.
+
+## The emulator check
+
+`buildsystem/vt-smoke-test.sh` installs the x86_64 APK on an Android 14 emulator, plays a test
+video, does a two-finger zoom, opens each VideoThing panel, leaves the player, opens settings,
+and fails on a crash.
 
 ## Signing (optional, one-time setup)
 
@@ -55,5 +64,4 @@ which is what `compile.sh` expects for a debug key). This is not set up yet.
 
 ## Not done yet
 
-- No build has been run with this workflow. The first run may need fixes.
 - Release (`signedRelease`) builds and building LibVLC from source (`dev`) are not wired up.

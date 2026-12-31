@@ -45,7 +45,7 @@ class VLCApplication : MultiDexApplication(), Dialog.Callbacks by DialogDelegate
     override fun onCreate() {
         setupApplication()
         super.onCreate()
-        VtAccent.register(this) // VideoThing: chosen accent color
+        VtAccent.sync(this) // VideoThing: chosen accent color
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

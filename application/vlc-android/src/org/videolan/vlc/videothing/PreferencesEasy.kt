@@ -25,7 +25,7 @@ class PreferencesEasy : BasePreferenceFragment(), SharedPreferences.OnSharedPref
 
     override fun onViewCreated(view: android.view.View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        // accent swatches need Android 11 or later
+        // accent swatches need Android 14 or later
         findPreference<Preference>(VtPrefs.ACCENT)?.isVisible = VtAccent.supported
     }
 
@@ -61,7 +61,8 @@ class PreferencesEasy : BasePreferenceFragment(), SharedPreferences.OnSharedPref
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
         val activity = activity ?: return
         when (key) {
-            KEY_APP_THEME, VtPrefs.ACCENT -> UiTools.restartDialog(activity)
+            KEY_APP_THEME -> UiTools.restartDialog(activity)
+            VtPrefs.ACCENT -> VtAccent.sync(activity.applicationContext) // screens redraw by themselves
             "video_action_switch" -> if (!AndroidUtil.isOOrLater && sharedPreferences?.getString(key, "0") == "2"
                     && !Permissions.canDrawOverlays(activity))
                 Permissions.checkDrawOverlaysPermission(activity)
