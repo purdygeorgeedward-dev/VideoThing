@@ -40,7 +40,7 @@ It copies upstream VLC's own app build job (`continuous-app-build` in
 ## The APKs
 
 `-PsplitAbi=true` splits the debug build by processor type. The release carries
-`arm64-v8a` (Samsung Galaxy A26 and most phones) and `armeabi-v7a` (older phones).
+`arm64-v8a` only (Samsung Galaxy A26 and most phones). `armeabi-v7a` (older phones) is built but left off the release.
 File names are `VideoThing-<version>-debug-<abi>.apk`.
 
 Debug builds install as `org.videolan.vlc.debug`, so VideoThing sits next to a real VLC

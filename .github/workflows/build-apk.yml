@@ -145,9 +145,10 @@ jobs:
           name: ${{ inputs.release_title != '' && inputs.release_title || format('VideoThing {0}', env.TAG) }}
           prerelease: true
           body_path: docs/RELEASE_NOTES.md
+          # Release carries arm64-v8a only (owner's ask, 2027-01-01). To add older phones again,
+          # put this line back under files:  application/app/build/outputs/apk/**/*armeabi-v7a.apk
           files: |
             application/app/build/outputs/apk/**/*arm64-v8a.apk
-            application/app/build/outputs/apk/**/*armeabi-v7a.apk
 
       - name: Save the build report
         # Screenshots and the end of the build log go to the ci-reports branch.
