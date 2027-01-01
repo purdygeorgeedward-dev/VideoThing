@@ -1,0 +1,29 @@
+shot 01-first-start
+shot 02-player
+shot 03-after-two-fingers
+PASS two-finger zoom showed Reset picture
+tapped Color correction
+shot 04-color-panel
+shot 05-color-changed
+tapped Reset
+not found: Close
+tapped id:player_overlay_adv_function
+not found: Screen setup
+not found: Screen setup
+shot missing-option
+tapped id:player_overlay_adv_function
+not found: Sound sync
+not found: Sound sync
+shot missing-option
+tapped id:player_overlay_adv_function
+not found: Test pattern
+not found: Test pattern
+shot missing-option
+shot 10-shut-off
+shot 11-back-in-app
+shot 12-easy-settings
+tapped Accent color
+tapped Pink
+shot 13-accent-live
+shot 14-pink
+shot 15-pink-main

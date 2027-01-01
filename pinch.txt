@@ -1,0 +1,178 @@
++ dev='' 
++ getevent -lp /dev/input/event0
++ grep -q 'virtio_input_multi_touch_1"'
++ getevent -lp /dev/input/event1
++ grep -q 'virtio_input_multi_touch_1"'
++ getevent -lp /dev/input/event10
++ grep -q 'virtio_input_multi_touch_1"'
++ getevent -lp /dev/input/event11
++ grep -q 'virtio_input_multi_touch_1"'
++ grep -q 'virtio_input_multi_touch_1"'
++ getevent -lp /dev/input/event12
++ getevent -lp /dev/input/event2
++ grep -q 'virtio_input_multi_touch_1"'
++ dev=/dev/input/event2 
++ break
++ '[' -n /dev/input/event2 ']'
++ getevent -lp /dev/input/event2
++ grep ABS_MT_POSITION_X
++ sed 's/.*max \([0-9]*\).*/\1/'
++ maxx=32767 
++ grep ABS_MT_POSITION_Y
++ sed 's/.*max \([0-9]*\).*/\1/'
++ getevent -lp /dev/input/event2
++ maxy=32767 
++ sed 's/.*: //'
++ head -1
++ wm size
++ size=1080x2400 
++ w=1080 
++ h=2400 
++ put 0 11 440 1200
++ sendevent /dev/input/event2 3 47 0
++ sendevent /dev/input/event2 3 57 11
++ sendevent /dev/input/event2 3 53 13349
++ sendevent /dev/input/event2 3 54 16383
++ sendevent /dev/input/event2 3 58 50
++ sendevent /dev/input/event2 1 330 1
++ syn
++ sendevent /dev/input/event2 0 0 0
++ put 1 12 640 1200
++ sendevent /dev/input/event2 3 47 1
++ sendevent /dev/input/event2 3 57 12
++ sendevent /dev/input/event2 3 53 19417
++ sendevent /dev/input/event2 3 54 16383
++ sendevent /dev/input/event2 3 58 50
++ syn
++ sendevent /dev/input/event2 0 0 0
++ i=1 
++ '[' 1 -le 10 ']'
++ move 0 426 1180
++ sendevent /dev/input/event2 3 47 0
++ sendevent /dev/input/event2 3 53 12924
++ sendevent /dev/input/event2 3 54 16110
++ move 1 662 1180
++ sendevent /dev/input/event2 3 47 1
++ sendevent /dev/input/event2 3 53 20084
++ sendevent /dev/input/event2 3 54 16110
++ syn
++ sendevent /dev/input/event2 0 0 0
++ i=2 
++ '[' 2 -le 10 ']'
++ move 0 412 1160
++ sendevent /dev/input/event2 3 47 0
++ sendevent /dev/input/event2 3 53 12500
++ sendevent /dev/input/event2 3 54 15837
++ move 1 684 1160
++ sendevent /dev/input/event2 3 47 1
++ sendevent /dev/input/event2 3 53 20752
++ sendevent /dev/input/event2 3 54 15837
++ syn
++ sendevent /dev/input/event2 0 0 0
++ i=3 
++ '[' 3 -le 10 ']'
++ move 0 398 1140
++ sendevent /dev/input/event2 3 47 0
++ sendevent /dev/input/event2 3 53 12075
++ sendevent /dev/input/event2 3 54 15564
++ move 1 706 1140
++ sendevent /dev/input/event2 3 47 1
++ sendevent /dev/input/event2 3 53 21419
++ sendevent /dev/input/event2 3 54 15564
++ syn
++ sendevent /dev/input/event2 0 0 0
++ i=4 
++ '[' 4 -le 10 ']'
++ move 0 384 1120
++ sendevent /dev/input/event2 3 47 0
++ sendevent /dev/input/event2 3 53 11650
++ sendevent /dev/input/event2 3 54 15291
++ move 1 728 1120
++ sendevent /dev/input/event2 3 47 1
++ sendevent /dev/input/event2 3 53 22087
++ sendevent /dev/input/event2 3 54 15291
++ syn
++ sendevent /dev/input/event2 0 0 0
++ i=5 
++ '[' 5 -le 10 ']'
++ move 0 370 1100
++ sendevent /dev/input/event2 3 47 0
++ sendevent /dev/input/event2 3 53 11225
++ sendevent /dev/input/event2 3 54 15018
++ move 1 750 1100
++ sendevent /dev/input/event2 3 47 1
++ sendevent /dev/input/event2 3 53 22754
++ sendevent /dev/input/event2 3 54 15018
++ syn
++ sendevent /dev/input/event2 0 0 0
++ i=6 
++ '[' 6 -le 10 ']'
++ move 0 356 1080
++ sendevent /dev/input/event2 3 47 0
++ sendevent /dev/input/event2 3 53 10800
++ sendevent /dev/input/event2 3 54 14745
++ move 1 772 1080
++ sendevent /dev/input/event2 3 47 1
++ sendevent /dev/input/event2 3 53 23422
++ sendevent /dev/input/event2 3 54 14745
++ syn
++ sendevent /dev/input/event2 0 0 0
++ i=7 
++ '[' 7 -le 10 ']'
++ move 0 342 1060
++ sendevent /dev/input/event2 3 47 0
++ sendevent /dev/input/event2 3 53 10376
++ sendevent /dev/input/event2 3 54 14472
++ move 1 794 1060
++ sendevent /dev/input/event2 3 47 1
++ sendevent /dev/input/event2 3 53 24089
++ sendevent /dev/input/event2 3 54 14472
++ syn
++ sendevent /dev/input/event2 0 0 0
++ i=8 
++ '[' 8 -le 10 ']'
++ move 0 328 1040
++ sendevent /dev/input/event2 3 47 0
++ sendevent /dev/input/event2 3 53 9951
++ sendevent /dev/input/event2 3 54 14199
++ move 1 816 1040
++ sendevent /dev/input/event2 3 47 1
++ sendevent /dev/input/event2 3 53 24757
++ sendevent /dev/input/event2 3 54 14199
++ syn
++ sendevent /dev/input/event2 0 0 0
++ i=9 
++ '[' 9 -le 10 ']'
++ move 0 314 1020
++ sendevent /dev/input/event2 3 47 0
++ sendevent /dev/input/event2 3 53 9526
++ sendevent /dev/input/event2 3 54 13925
++ move 1 838 1020
++ sendevent /dev/input/event2 3 47 1
++ sendevent /dev/input/event2 3 53 25424
++ sendevent /dev/input/event2 3 54 13925
++ syn
++ sendevent /dev/input/event2 0 0 0
++ i=10 
++ '[' 10 -le 10 ']'
++ move 0 300 1000
++ sendevent /dev/input/event2 3 47 0
++ sendevent /dev/input/event2 3 53 9101
++ sendevent /dev/input/event2 3 54 13652
++ move 1 860 1000
++ sendevent /dev/input/event2 3 47 1
++ sendevent /dev/input/event2 3 53 26092
++ sendevent /dev/input/event2 3 54 13652
++ syn
++ sendevent /dev/input/event2 0 0 0
++ i=11 
++ '[' 11 -le 10 ']'
++ sendevent /dev/input/event2 3 47 1
++ sendevent /dev/input/event2 3 57 -1
++ syn
++ sendevent /dev/input/event2 0 0 0
++ sendevent /dev/input/event2 3 47 0
++ sendevent /dev/input/event2 3 57 -1
++ sendevent /dev/input/event2 1 330 0
++ syn
++ sendevent /dev/input/event2 0 0 0

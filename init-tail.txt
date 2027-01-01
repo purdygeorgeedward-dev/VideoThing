@@ -1,0 +1,120 @@
+w: file:///home/runner/work/VideoThing/VideoThing/application/remote-access-client/build.gradle.kts:49:20: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+
+> Configure project :application:remote-access-server
+w: file:///home/runner/work/VideoThing/VideoThing/application/remote-access-server/build.gradle.kts:7:1: 'fun Project.android(configure: Action<LibraryExtension>): Unit' is deprecated. Replaced by com.android.build.api.dsl.LibraryExtension.
+This class is not used for the public extensions in AGP when android.newDsl=true, which is the default in AGP 9.0, and will be removed in AGP 10.0.
+w: file:///home/runner/work/VideoThing/VideoThing/application/remote-access-server/build.gradle.kts:35:20: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+
+> Configure project :application:resources
+w: file:///home/runner/work/VideoThing/VideoThing/application/resources/build.gradle.kts:14:1: 'fun Project.android(configure: Action<LibraryExtension>): Unit' is deprecated. Replaced by com.android.build.api.dsl.LibraryExtension.
+This class is not used for the public extensions in AGP when android.newDsl=true, which is the default in AGP 9.0, and will be removed in AGP 10.0.
+w: file:///home/runner/work/VideoThing/VideoThing/application/resources/build.gradle.kts:47:18: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/resources/build.gradle.kts:50:17: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/resources/build.gradle.kts:53:17: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+
+> Configure project :application:television
+w: file:///home/runner/work/VideoThing/VideoThing/application/television/build.gradle.kts:10:1: 'fun Project.android(configure: Action<LibraryExtension>): Unit' is deprecated. Replaced by com.android.build.api.dsl.LibraryExtension.
+This class is not used for the public extensions in AGP when android.newDsl=true, which is the default in AGP 9.0, and will be removed in AGP 10.0.
+
+> Configure project :application:tools
+w: file:///home/runner/work/VideoThing/VideoThing/application/tools/build.gradle.kts:5:1: 'fun Project.android(configure: Action<LibraryExtension>): Unit' is deprecated. Replaced by com.android.build.api.dsl.LibraryExtension.
+This class is not used for the public extensions in AGP when android.newDsl=true, which is the default in AGP 9.0, and will be removed in AGP 10.0.
+
+> Configure project :application:vlc-android
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:103:1: 'fun Project.android(configure: Action<LibraryExtension>): Unit' is deprecated. Replaced by com.android.build.api.dsl.LibraryExtension.
+This class is not used for the public extensions in AGP when android.newDsl=true, which is the default in AGP 9.0, and will be removed in AGP 10.0.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:189:18: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:190:23: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:191:18: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:192:26: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:193:17: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:194:20: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:197:17: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:198:20: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:201:17: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:202:20: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:205:18: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:206:20: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:209:18: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:210:20: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:211:20: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/VideoThing/VideoThing/application/vlc-android/build.gradle.kts:216:9: 'var renderScript: Boolean?' is deprecated. This property and renderScript support will be removed in AGP 10.0.
+
+> Task :wrapper
+
+[Incubating] Problems report is available at: file:///home/runner/work/VideoThing/VideoThing/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 37s
+10 actionable tasks: 10 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.6.0-bin.zip
+.............10%.............20%..............30%.............40%..............50%.............60%.............70%..............80%.............90%..............100%
+
+------------------------------------------------------------
+Gradle 9.6.0
+------------------------------------------------------------
+
+Build time:    2026-06-18 23:19:03 UTC
+Revision:      3f750f03d77e42327c5f9fcb9992110088330a32
+
+Kotlin:        2.3.21
+Groovy:        4.0.32
+Ant:           Apache Ant(TM) version 1.10.17 compiled on April 6 2026
+Launcher JVM:  17.0.21.1 (Eclipse Adoptium 17.0.21.1+2)
+Daemon JVM:    /usr/lib/jvm/temurin-17-jdk-amd64 (no Daemon JVM specified, using current Java home)
+OS:            Linux 7.0.0-1021-aws amd64
+
+VLC sources: not found, cloning
+Cloning into 'vlc'...
+VLC sources: resetting to the VLC_TESTED_HASH commit (84177b2273abc5c4300234e6e18b55a4d2dd5a03)
+HEAD is now at 84177b2273 input: make input_SplitMRL() static
+VLC sources: applying custom patches
+Applying: compat: Workaround sendmsg bug on android
+Applying: libvlc: events: Add callbacks for record
+Applying: network: tls: Handle errors from older kernels
+Applying: access_output: file: Add error dialog for write/open
+Applying: libvlc: media_player: Add record method
+Applying: input: es_out: set video exclusive
+Applying: stream_ReadLine: increase line length limit
+Applying: input: Extract attachment also when preparsing
+Applying: input: display discoverer/preparsers logs
+Applying: media_player: backport fast seek argument
+Applying: audiotrack: rework DynamicsProcessing stop
+Applying: freetype: android: process formatted text nodes
+Applying: keystore: use the system keystore from the first try
+Applying: keystore: return false when interrupted
+Applying: modules: access: handle vlc_credential_get interruption
+Applying: access: add a cache helper
+Applying: dsm: use the cache helper
+Applying: smb2: use the cache helper
+Applying: upnp: android: implement net-intf priority
+Applying: upnp: add and use a callback listener interface
+VLC sources: Checking VLC_TESTED_HASH and patches presence
+NOTE: checks can be bypass by adding '-b' option to this script.
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0001-compat-Workaround-sendmsg-bug-on-android.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0002-libvlc-events-Add-callbacks-for-record.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0003-network-tls-Handle-errors-from-older-kernels.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0004-access_output-file-Add-error-dialog-for-write-open.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0005-libvlc-media_player-Add-record-method.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0006-input-es_out-set-video-exclusive.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0007-stream_ReadLine-increase-line-length-limit.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0008-input-Extract-attachment-also-when-preparsing.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0009-input-display-discoverer-preparsers-logs.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0010-media_player-backport-fast-seek-argument.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0011-audiotrack-rework-DynamicsProcessing-stop.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0012-freetype-android-process-formatted-text-nodes.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0013-keystore-use-the-system-keystore-from-the-first-try.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0014-keystore-return-false-when-interrupted.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0015-modules-access-handle-vlc_credential_get-interruptio.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0016-access-add-a-cache-helper.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0017-dsm-use-the-cache-helper.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0018-smb2-use-the-cache-helper.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0019-upnp-android-implement-net-intf-priority.patch
+Checking presence of patch /home/runner/work/VideoThing/VideoThing/libvlcjni/buildsystem/../libvlc/patches/0020-upnp-add-and-use-a-callback-listener-interface.patch
