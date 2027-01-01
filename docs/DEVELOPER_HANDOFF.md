@@ -1,6 +1,29 @@
 # VideoThing Developer Handoff
 
-Last updated: 2026-12-13, 5:06 PM MST
+Last updated: 2027-01-01, 5:05 AM MST
+
+## State on 2027-01-01 (read this first; older sections below are history)
+
+- Work is on branch `build/first`. `master` does not have it.
+- 2026-12-31: owner asked to complete all work and make a working APK. Added: two-finger move and
+  zoom, screen setups, color correction, sound sync, accent colors, easy settings, TV static,
+  shut-off and test pattern, art. Code: application/vlc-android/src/org/videolan/vlc/videothing/.
+  Emulator check: buildsystem/vt-smoke-test.sh. Owner then said stop (about 8:09 AM); nothing was
+  released that day.
+- 2027-01-01: owner said yes to one build for a direct arm64-v8a download. Released
+  v0.1.0-alpha.1 (pre-release) from `release-v0.1.0-alpha.1` at bef8b96a, run 53134178169, passed.
+  The stop still covers all other work.
+- APK: https://github.com/purdygeorgeedward-dev/VideoThing/releases/download/v0.1.0-alpha.1/VideoThing-0.1.0-alpha.1-debug-arm64-v8a.apk
+- The repository was renamed VideoThing on GitHub.
+- Signed with a one-off key (no DEBUG_KEYSTORE_BASE64 secret used): it will not install over an
+  earlier test build.
+
+Emulator results (not tried on a phone):
+
+- Seen working: two-finger zoom, color correction panel (video stays visible).
+- Accent color: picking Pink is saved, but the settings screens stayed green. Open problem.
+- Not checked: Screen setup, Sound sync, Test pattern. The check could not find them: its
+  log shows it did not find the color panel's Close button first, which may be why.
 
 ## Purpose
 
